@@ -11,10 +11,12 @@ export default function Footer({ settings }) {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-slate-950">
-                CD
-              </span>
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo.png"
+                alt={`${agencyName} Logo`}
+                className="h-10 w-auto rounded-lg bg-white/95 p-1 object-contain"
+              />
               <span className="text-lg font-bold tracking-tight text-white">
                 {agencyName}
               </span>

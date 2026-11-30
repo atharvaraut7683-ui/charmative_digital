@@ -14,23 +14,28 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar({ agencyName = 'Charmative Digital' }) {
+export default function Navbar({
+  agencyName = 'Charmative Digital',
+  tagline = 'Charming and Creative Marketing Solutions',
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 glass-nav">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold tracking-tight text-white transition-transform duration-200 group-hover:scale-105">
-            CD
-          </span>
-          <div className="flex flex-col leading-none">
+        <Link href="/" className="flex items-center gap-3 group">
+          <img
+            src="/logo.png"
+            alt={`${agencyName} Logo`}
+            className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <div className="flex flex-col leading-tight">
             <span className="text-base font-bold tracking-tight text-slate-900">
               {agencyName}
             </span>
             <span className="text-[11px] font-medium text-slate-500">
-              Marketing & Tech Studio
+              {tagline}
             </span>
           </div>
         </Link>
@@ -58,12 +63,6 @@ export default function Navbar({ agencyName = 'Charmative Digital' }) {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/admin"
-            className="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-          >
-            Admin
-          </Link>
           <Link
             href="/contact"
             className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 hover:shadow"
@@ -113,13 +112,6 @@ export default function Navbar({ agencyName = 'Charmative Digital' }) {
                 className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Book Strategy Call
-              </Link>
-              <Link
-                href="/admin"
-                onClick={() => setOpen(false)}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700"
-              >
-                Admin
               </Link>
             </div>
           </div>

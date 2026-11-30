@@ -6,7 +6,7 @@ const SiteSettingSchema = new mongoose.Schema(
     agencyName: { type: String, default: 'Charmative Digital' },
     tagline: {
       type: String,
-      default: 'Social Media, Reels, SEO & Custom Tech Studio',
+      default: 'Charming and Creative Marketing Solutions',
     },
     heroTitle: {
       type: String,

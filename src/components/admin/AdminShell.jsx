@@ -79,9 +79,11 @@ export default function AdminShell({
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200 bg-white p-5 lg:flex">
         <div>
           <Link href="/admin" className="flex items-center gap-2.5 px-1">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
-              CD
-            </span>
+            <img
+              src="/logo.png"
+              alt="Charmative Digital Logo"
+              className="h-9 w-auto object-contain"
+            />
             <div>
               <div className="text-sm font-bold text-slate-900">
                 Charmative CMS
@@ -120,9 +122,11 @@ export default function AdminShell({
         {/* Mobile Header */}
         <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           <Link href="/admin" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-              CD
-            </span>
+            <img
+              src="/logo.png"
+              alt="Charmative Digital Logo"
+              className="h-8 w-auto object-contain"
+            />
             <span className="text-sm font-bold text-slate-900">
               Charmative Admin
             </span>

@@ -299,7 +299,7 @@ export const DEFAULT_TESTIMONIALS = [
 export const DEFAULT_SITE_SETTINGS = {
   key: 'main',
   agencyName: 'Charmative Digital',
-  tagline: 'Social Media, Reels, SEO & Custom Tech Studio',
+  tagline: 'Charming and Creative Marketing Solutions',
   heroTitle: 'We turn attention into measurable brand growth.',
   heroSubtitle:
     'Charmative Digital helps ambitious businesses scale with scroll-stopping Reels, high-ranking SEO, conversion-focused websites, and custom software.',
