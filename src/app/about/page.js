@@ -5,6 +5,13 @@ import PublicShell from '@/components/PublicShell';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'About Us — Charming and Creative Marketing Solutions',
+  description:
+    'Learn how Charmative Digital combines creative Reels storytelling, search optimization, and modern software engineering for measurable ROI.',
+  alternates: { canonical: '/about' },
+};
+
 const PROCESS_STEPS = [
   {
     step: '01',

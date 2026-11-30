@@ -15,6 +15,13 @@ import TestimonialsSection from '@/components/TestimonialsSection';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'Charmative Digital — Charming and Creative Marketing Solutions',
+  description:
+    'Grow your brand with scroll-stopping Reels, Social Media Management, Google SEO, custom Websites, and scalable Software Development.',
+  alternates: { canonical: '/' },
+};
+
 export default async function HomePage() {
   const { services, packages, workItems, testimonials, settings } =
     await getPublicData();

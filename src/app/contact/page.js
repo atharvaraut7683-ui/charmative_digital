@@ -5,6 +5,13 @@ import ContactForm from '@/components/ContactForm';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'Contact — Book a Free Strategy Call',
+  description:
+    'Get in touch with Charmative Digital for Social Media, Reels, SEO, Website Development, or Custom Software quotes.',
+  alternates: { canonical: '/contact' },
+};
+
 export default async function ContactPage({ searchParams }) {
   const params = await searchParams;
   const { services, packages, settings } = await getPublicData();

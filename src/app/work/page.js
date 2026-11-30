@@ -4,6 +4,13 @@ import WorkShowcase from '@/components/WorkShowcase';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'Reels & Work — Case Studies & Portfolio',
+  description:
+    'View real results from our viral Reels campaigns, Google SEO ranking wins, responsive websites, and custom software builds.',
+  alternates: { canonical: '/work' },
+};
+
 export default async function WorkPage() {
   const { workItems, settings } = await getPublicData();
 

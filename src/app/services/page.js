@@ -6,6 +6,13 @@ import ServicesGrid from '@/components/ServicesGrid';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'Services — Social Media, Reels, SEO, Web & Software Dev',
+  description:
+    'Explore full-stack digital marketing, Instagram Reels production, Technical & Local SEO, Website Development, and Custom Software services.',
+  alternates: { canonical: '/services' },
+};
+
 export default async function ServicesPage() {
   const { services, settings } = await getPublicData();
 
