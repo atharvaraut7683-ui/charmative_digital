@@ -8,7 +8,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/work', label: 'Reels & Work' },
+  { href: '/work', label: 'Portfolio' },
   { href: '/packages', label: 'Packages' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -50,11 +50,10 @@ export default function Navbar({
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${active
                     ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 {link.label}
               </Link>
@@ -95,11 +94,10 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-4 py-2.5 text-sm font-medium ${
-                    active
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium ${active
                       ? 'bg-slate-900 text-white'
                       : 'text-slate-700 hover:bg-slate-100'
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </Link>
