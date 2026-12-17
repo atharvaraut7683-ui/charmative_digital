@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import FloatingWidgets from '@/components/FloatingWidgets';
 
 export default function PublicShell({ settings, children }) {
   return (
@@ -12,6 +13,7 @@ export default function PublicShell({ settings, children }) {
       />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
+      <FloatingWidgets settings={settings} />
     </div>
   );
 }
