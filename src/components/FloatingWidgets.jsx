@@ -121,7 +121,21 @@ export default function FloatingWidgets({ settings }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <>
+      {/* WhatsApp Floating Button — Bottom Left */}
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+        className="fixed bottom-5 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-600"
+      >
+        <MessageCircle className="h-6 w-6 fill-white/15" />
+      </a>
+
+      {/* AI Chatbot — Bottom Right */}
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {/* AI Chat Window */}
       {chatOpen && (
         <div className="flex h-[500px] max-h-[78vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15 sm:w-[390px]">
@@ -269,43 +283,29 @@ export default function FloatingWidgets({ settings }) {
         </div>
       )}
 
-      {/* Floating Action Buttons Stack */}
-      <div className="flex items-center gap-2.5">
-        {/* WhatsApp Floating Button */}
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          title="Chat on WhatsApp"
-          className="group flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-600"
-        >
-          <MessageCircle className="h-6 w-6 fill-white/15" />
-        </a>
-
-        {/* AI Chatbot Floating Button */}
-        <button
-          type="button"
-          onClick={() => setChatOpen((prev) => !prev)}
-          aria-label="Open Charmative AI Chatbot"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-600"
-        >
-          {chatOpen ? (
-            <>
-              <X className="h-4 w-4" />
-              <span className="hidden sm:inline">Close</span>
-            </>
-          ) : (
-            <>
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <Bot className="h-5 w-5" />
-                <Sparkles className="absolute -top-1 -right-1 h-2.5 w-2.5 text-indigo-300" />
-              </span>
-              <span>AI Assistant</span>
-            </>
-          )}
-        </button>
-      </div>
+      {/* AI Chatbot Floating Button */}
+      <button
+        type="button"
+        onClick={() => setChatOpen((prev) => !prev)}
+        aria-label="Open Charmative AI Chatbot"
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-600"
+      >
+        {chatOpen ? (
+          <>
+            <X className="h-4 w-4" />
+            <span className="hidden sm:inline">Close</span>
+          </>
+        ) : (
+          <>
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              <Bot className="h-5 w-5" />
+              <Sparkles className="absolute -top-1 -right-1 h-2.5 w-2.5 text-indigo-300" />
+            </span>
+            <span>AI Assistant</span>
+          </>
+        )}
+      </button>
     </div>
+    </>
   );
 }
