@@ -60,8 +60,13 @@ export default function WorkShowcase({ items = [], showFilters = true }) {
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((item) => {
+      {filtered.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+          No work items available in this category yet.
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((item) => {
           const visual = CARD_VISUALS[item.category] || CARD_VISUALS['Reels & Content'];
           const VisualIcon = visual.Icon;
           return (
@@ -128,7 +133,8 @@ export default function WorkShowcase({ items = [], showFilters = true }) {
             </article>
           );
         })}
-      </div>
+        </div>
+      )}
 
       {activeItem && (
         <div
@@ -159,6 +165,16 @@ export default function WorkShowcase({ items = [], showFilters = true }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {activeItem.thumbnailUrl && (
+              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+                <img
+                  src={activeItem.thumbnailUrl}
+                  alt={activeItem.title}
+                  className="max-h-56 w-full object-cover"
+                />
+              </div>
+            )}
 
             {activeItem.metricBadge && (
               <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">

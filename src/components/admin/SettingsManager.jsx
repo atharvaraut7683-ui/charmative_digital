@@ -1,17 +1,41 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Loader2, Save } from 'lucide-react';
 
+function SettingField({ label, value, onChange }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+        {label}
+      </label>
+      <input
+        type="text"
+        value={value || ''}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
+      />
+    </div>
+  );
+}
+
 export default function SettingsManager({ initialSettings }) {
+  const router = useRouter();
   const [form, setForm] = useState(initialSettings);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+
+  function updateField(name, value) {
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
 
   async function handleSave(e) {
     e.preventDefault();
     setSaving(true);
     setMsg('');
+    setError('');
 
     try {
       const res = await fetch('/api/settings', {
@@ -23,26 +47,13 @@ export default function SettingsManager({ initialSettings }) {
       if (!res.ok) throw new Error(data.error || 'Failed to save settings');
       setForm(data.item);
       setMsg('Site settings saved to MongoDB.');
+      router.refresh();
     } catch (err) {
-      setMsg(err.message);
+      setError(err.message);
     } finally {
       setSaving(false);
     }
   }
-
-  const Input = ({ label, name }) => (
-    <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-        {label}
-      </label>
-      <input
-        type="text"
-        value={form[name] || ''}
-        onChange={(e) => setForm({ ...form, [name]: e.target.value })}
-        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
-      />
-    </div>
-  );
 
   return (
     <form
@@ -52,10 +63,22 @@ export default function SettingsManager({ initialSettings }) {
       <div className="space-y-4">
         <h2 className="text-base font-bold text-slate-900">Brand & Hero Copy</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Agency Name" name="agencyName" />
-          <Input label="Top Badge Tagline" name="tagline" />
+          <SettingField
+            label="Agency Name"
+            value={form.agencyName}
+            onChange={(v) => updateField('agencyName', v)}
+          />
+          <SettingField
+            label="Top Badge Tagline"
+            value={form.tagline}
+            onChange={(v) => updateField('tagline', v)}
+          />
         </div>
-        <Input label="Hero Main Headline" name="heroTitle" />
+        <SettingField
+          label="Hero Main Headline"
+          value={form.heroTitle}
+          onChange={(v) => updateField('heroTitle', v)}
+        />
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
             Hero Subtitle
@@ -63,7 +86,7 @@ export default function SettingsManager({ initialSettings }) {
           <textarea
             rows={3}
             value={form.heroSubtitle || ''}
-            onChange={(e) => setForm({ ...form, heroSubtitle: e.target.value })}
+            onChange={(e) => updateField('heroSubtitle', e.target.value)}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
           />
         </div>
@@ -72,14 +95,46 @@ export default function SettingsManager({ initialSettings }) {
       <div className="space-y-4 border-t border-slate-100 pt-6">
         <h2 className="text-base font-bold text-slate-900">Homepage Stats</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Input label="Stat 1 Value" name="stat1Value" />
-          <Input label="Stat 1 Label" name="stat1Label" />
-          <Input label="Stat 2 Value" name="stat2Value" />
-          <Input label="Stat 2 Label" name="stat2Label" />
-          <Input label="Stat 3 Value" name="stat3Value" />
-          <Input label="Stat 3 Label" name="stat3Label" />
-          <Input label="Stat 4 Value" name="stat4Value" />
-          <Input label="Stat 4 Label" name="stat4Label" />
+          <SettingField
+            label="Stat 1 Value"
+            value={form.stat1Value}
+            onChange={(v) => updateField('stat1Value', v)}
+          />
+          <SettingField
+            label="Stat 1 Label"
+            value={form.stat1Label}
+            onChange={(v) => updateField('stat1Label', v)}
+          />
+          <SettingField
+            label="Stat 2 Value"
+            value={form.stat2Value}
+            onChange={(v) => updateField('stat2Value', v)}
+          />
+          <SettingField
+            label="Stat 2 Label"
+            value={form.stat2Label}
+            onChange={(v) => updateField('stat2Label', v)}
+          />
+          <SettingField
+            label="Stat 3 Value"
+            value={form.stat3Value}
+            onChange={(v) => updateField('stat3Value', v)}
+          />
+          <SettingField
+            label="Stat 3 Label"
+            value={form.stat3Label}
+            onChange={(v) => updateField('stat3Label', v)}
+          />
+          <SettingField
+            label="Stat 4 Value"
+            value={form.stat4Value}
+            onChange={(v) => updateField('stat4Value', v)}
+          />
+          <SettingField
+            label="Stat 4 Label"
+            value={form.stat4Label}
+            onChange={(v) => updateField('stat4Label', v)}
+          />
         </div>
       </div>
 
@@ -88,18 +143,53 @@ export default function SettingsManager({ initialSettings }) {
           Contact & Social Links
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Contact Email" name="email" />
-          <Input label="Phone Number" name="phone" />
-          <Input label="WhatsApp Number (with country code)" name="whatsapp" />
-          <Input label="Office Location" name="location" />
-          <Input label="Instagram URL" name="instagramUrl" />
-          <Input label="LinkedIn URL" name="linkedinUrl" />
-          <Input label="YouTube URL" name="youtubeUrl" />
+          <SettingField
+            label="Contact Email"
+            value={form.email}
+            onChange={(v) => updateField('email', v)}
+          />
+          <SettingField
+            label="Phone Number"
+            value={form.phone}
+            onChange={(v) => updateField('phone', v)}
+          />
+          <SettingField
+            label="WhatsApp Number (with country code)"
+            value={form.whatsapp}
+            onChange={(v) => updateField('whatsapp', v)}
+          />
+          <SettingField
+            label="Office Location"
+            value={form.location}
+            onChange={(v) => updateField('location', v)}
+          />
+          <SettingField
+            label="Instagram URL"
+            value={form.instagramUrl}
+            onChange={(v) => updateField('instagramUrl', v)}
+          />
+          <SettingField
+            label="LinkedIn URL"
+            value={form.linkedinUrl}
+            onChange={(v) => updateField('linkedinUrl', v)}
+          />
+          <SettingField
+            label="YouTube URL"
+            value={form.youtubeUrl}
+            onChange={(v) => updateField('youtubeUrl', v)}
+          />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
-        <span className="text-sm font-medium text-emerald-700">{msg}</span>
+        <div>
+          {msg && (
+            <span className="text-sm font-medium text-emerald-700">{msg}</span>
+          )}
+          {error && (
+            <span className="text-sm font-medium text-rose-600">{error}</span>
+          )}
+        </div>
         <button
           type="submit"
           disabled={saving}

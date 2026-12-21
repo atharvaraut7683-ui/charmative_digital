@@ -23,6 +23,9 @@ export async function PATCH(request, { params }) {
         .map((s) => s.trim())
         .filter(Boolean);
     }
+    if (body.order !== undefined) {
+      body.order = Number(body.order) || 0;
+    }
 
     const updated = await Service.findByIdAndUpdate(id, body, {
       new: true,

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 
 const STATUS_BADGE = {
@@ -10,6 +11,7 @@ const STATUS_BADGE = {
 };
 
 export default function LeadsManager({ initialLeads = [] }) {
+  const router = useRouter();
   const [leads, setLeads] = useState(initialLeads);
   const [filter, setFilter] = useState('All');
 
@@ -26,6 +28,7 @@ export default function LeadsManager({ initialLeads = [] }) {
       setLeads((prev) =>
         prev.map((item) => (item._id === id ? { ...item, status } : item))
       );
+      router.refresh();
     }
   }
 
@@ -34,6 +37,7 @@ export default function LeadsManager({ initialLeads = [] }) {
     const res = await fetch(`/api/leads/${id}`, { method: 'DELETE' });
     if (res.ok) {
       setLeads((prev) => prev.filter((item) => item._id !== id));
+      router.refresh();
     }
   }
 

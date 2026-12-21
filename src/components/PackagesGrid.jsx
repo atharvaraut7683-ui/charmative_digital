@@ -41,8 +41,13 @@ export default function PackagesGrid({ packages = [], showFilters = true }) {
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((pkg) => {
+      {filtered.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+          No packages available in this category yet.
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((pkg) => {
           const popular = Boolean(pkg.isPopular);
           return (
             <div
@@ -123,7 +128,8 @@ export default function PackagesGrid({ packages = [], showFilters = true }) {
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

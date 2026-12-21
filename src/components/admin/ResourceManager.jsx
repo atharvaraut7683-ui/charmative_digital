@@ -1,7 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Loader2, Pencil, Plus, Star, Trash2, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import {
+  ImagePlus,
+  Loader2,
+  Pencil,
+  Plus,
+  Star,
+  Trash2,
+  X,
+} from 'lucide-react';
 
 function buildInitialState(fields, item = null) {
   const state = {};
@@ -73,6 +82,17 @@ function renderCell(item, col) {
       </span>
     );
   }
+  if (col.kind === 'thumbnail') {
+    return val ? (
+      <img
+        src={val}
+        alt={item.title || 'Thumbnail'}
+        className="h-11 w-16 rounded-lg border border-slate-200 object-cover"
+      />
+    ) : (
+      <span className="text-xs text-slate-400">No photo</span>
+    );
+  }
   return <span className="text-slate-700">{val || '—'}</span>;
 }
 
@@ -83,11 +103,13 @@ export default function ResourceManager({
   fields = [],
   columns = [],
 }) {
+  const router = useRouter();
   const [items, setItems] = useState(initialItems);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(() => buildInitialState(fields));
   const [saving, setSaving] = useState(false);
+  const [uploadingField, setUploadingField] = useState('');
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
 
@@ -138,10 +160,34 @@ export default function ResourceManager({
         showToast(`${itemLabel} added successfully.`);
       }
       setModalOpen(false);
+      router.refresh();
     } catch (err) {
       setError(err.message);
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleImageSelect(fieldName, file) {
+    if (!file) return;
+    try {
+      setError('');
+      setUploadingField(fieldName);
+      const body = new FormData();
+      body.append('file', file);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to upload image.');
+      }
+      setForm((prev) => ({ ...prev, [fieldName]: data.url }));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploadingField('');
     }
   }
 
@@ -155,6 +201,7 @@ export default function ResourceManager({
       }
       setItems((prev) => prev.filter((it) => it._id !== id));
       showToast(`${itemLabel} deleted.`);
+      router.refresh();
     } catch (err) {
       alert(err.message);
     }
@@ -285,7 +332,78 @@ export default function ResourceManager({
                       {field.required ? ' *' : ''}
                     </label>
 
-                    {field.type === 'select' ? (
+                    {field.type === 'image' ? (
+                      <div className="space-y-2.5">
+                        {form[field.name] ? (
+                          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                            <img
+                              src={form[field.name]}
+                              alt="Uploaded thumbnail preview"
+                              className="h-40 w-full object-cover"
+                            />
+                            <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-white px-3.5 py-2">
+                              <label className="cursor-pointer text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+                                {uploadingField === field.name
+                                  ? 'Uploading to Cloudinary...'
+                                  : 'Replace Photo'}
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  disabled={uploadingField === field.name}
+                                  className="hidden"
+                                  onChange={(e) =>
+                                    handleImageSelect(
+                                      field.name,
+                                      e.target.files?.[0]
+                                    )
+                                  }
+                                />
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setForm((prev) => ({
+                                    ...prev,
+                                    [field.name]: '',
+                                  }))
+                                }
+                                className="text-xs font-semibold text-rose-600 hover:text-rose-700"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center transition-colors hover:border-indigo-400 hover:bg-indigo-50/40">
+                            {uploadingField === field.name ? (
+                              <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+                            ) : (
+                              <ImagePlus className="h-6 w-6 text-indigo-600" />
+                            )}
+                            <span className="text-xs font-semibold text-slate-700">
+                              {uploadingField === field.name
+                                ? 'Uploading to Cloudinary...'
+                                : 'Click to upload thumbnail photo'}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              PNG, JPG, WebP up to 10 MB (hosted on Cloudinary)
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              disabled={uploadingField === field.name}
+                              className="hidden"
+                              onChange={(e) =>
+                                handleImageSelect(
+                                  field.name,
+                                  e.target.files?.[0]
+                                )
+                              }
+                            />
+                          </label>
+                        )}
+                      </div>
+                    ) : field.type === 'select' ? (
                       <select
                         required={field.required}
                         value={form[field.name]}
@@ -345,7 +463,7 @@ export default function ResourceManager({
                 </button>
                 <button
                   type="submit"
-                  disabled={saving}
+                  disabled={saving || Boolean(uploadingField)}
                   className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}

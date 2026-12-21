@@ -26,6 +26,9 @@ Minimal, modern, responsive full-stack website for **Charmative Digital** (Socia
    ADMIN_EMAIL=admin@charmativedigital.com
    ADMIN_PASSWORD=Charmative@2026
    AUTH_SECRET=change_this_secret_key
+   CLOUDINARY_CLOUD_NAME=your_cloud_name
+   CLOUDINARY_API_KEY=your_api_key
+   CLOUDINARY_API_SECRET=your_api_secret
    ```
    *(You can use either local MongoDB or a MongoDB Atlas connection string `mongodb+srv://...`.)*
 

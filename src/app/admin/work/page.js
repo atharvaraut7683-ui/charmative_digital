@@ -18,12 +18,13 @@ const WORK_FIELDS = [
   { name: 'metricBadge', label: 'Result Metric Badge', placeholder: 'e.g. 1.8M+ Views or #1 on Google' },
   { name: 'summary', label: 'Case Study Summary', type: 'textarea', rows: 3 },
   { name: 'mediaUrl', label: 'Reel / Live Website URL (Optional)', placeholder: 'https://instagram.com/reel/...' },
-  { name: 'thumbnailUrl', label: 'Thumbnail Image URL (Optional)', placeholder: 'https://...' },
+  { name: 'thumbnailUrl', label: 'Thumbnail Photo (Optional)', type: 'image' },
   { name: 'tags', label: 'Tags (comma separated)', type: 'tags', placeholder: 'Reels, Organic Growth, SEO' },
   { name: 'order', label: 'Display Order', type: 'number', defaultValue: 0 },
 ];
 
 const WORK_COLUMNS = [
+  { key: 'thumbnailUrl', label: 'Photo', kind: 'thumbnail' },
   { key: 'title', label: 'Project / Reel', kind: 'title', subKey: 'clientName' },
   { key: 'category', label: 'Category', kind: 'badge' },
   { key: 'metricBadge', label: 'Result Highlight', kind: 'badge' },
