@@ -1,18 +1,19 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getPublicData } from '@/lib/data';
+import { buildPageMetadata } from '@/lib/seo';
 import PublicShell from '@/components/PublicShell';
 import PackagesGrid from '@/components/PackagesGrid';
 import TestimonialsSection from '@/components/TestimonialsSection';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Packages & Pricing — Social Media, SEO & Web Plans',
   description:
     'Transparent monthly and project packages for Social Media & Reels, SEO, Website Launches, Custom Software, and All-in-One Growth.',
-  alternates: { canonical: '/packages' },
-};
+  path: '/packages',
+});
 
 export default async function PackagesPage() {
   const { packages, testimonials, settings } = await getPublicData();

@@ -7,6 +7,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { getPublicData } from '@/lib/data';
+import { buildPageMetadata } from '@/lib/seo';
 import PublicShell from '@/components/PublicShell';
 import ServicesGrid from '@/components/ServicesGrid';
 import PackagesGrid from '@/components/PackagesGrid';
@@ -15,12 +16,12 @@ import TestimonialsSection from '@/components/TestimonialsSection';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Charmative Digital — Charming and Creative Marketing Solutions',
   description:
     'Grow your brand with scroll-stopping Reels, Social Media Management, Google SEO, custom Websites, and scalable Software Development.',
-  alternates: { canonical: '/' },
-};
+  path: '/',
+});
 
 export default async function HomePage() {
   const { services, packages, workItems, testimonials, settings } =

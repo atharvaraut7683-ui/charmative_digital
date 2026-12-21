@@ -1,16 +1,17 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Compass, Cpu, Rocket, Target } from 'lucide-react';
 import { getPublicData } from '@/lib/data';
+import { buildPageMetadata } from '@/lib/seo';
 import PublicShell from '@/components/PublicShell';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'About Us — Charming and Creative Marketing Solutions',
   description:
     'Learn how Charmative Digital combines creative Reels storytelling, search optimization, and modern software engineering for measurable ROI.',
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 const PROCESS_STEPS = [
   {

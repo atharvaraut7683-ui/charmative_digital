@@ -1,16 +1,17 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { getPublicData } from '@/lib/data';
+import { buildPageMetadata } from '@/lib/seo';
 import PublicShell from '@/components/PublicShell';
 import ContactForm from '@/components/ContactForm';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Contact — Book a Free Strategy Call',
   description:
     'Get in touch with Charmative Digital for Social Media, Reels, SEO, Website Development, or Custom Software quotes.',
-  alternates: { canonical: '/contact' },
-};
+  path: '/contact',
+});
 
 export default async function ContactPage({ searchParams }) {
   const params = await searchParams;

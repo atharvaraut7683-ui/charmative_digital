@@ -1,9 +1,6 @@
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SITE_URL } from '@/lib/seo';
 import './globals.css';
-
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://charmativedigital.com'
-).replace(/\/$/, '');
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -82,8 +79,17 @@ const JSON_LD = {
   name: 'Charmative Digital',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/logo.png`,
   description:
     'Charming and Creative Marketing Solutions — Social Media, Reels & Content, SEO, Website Development & Custom Software.',
+  priceRange: '₹₹',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pune',
+    addressRegion: 'MH',
+    addressCountry: 'IN',
+  },
+  areaServed: ['IN', 'Worldwide'],
   serviceType: [
     'Social Media Marketing',
     'Reels & Video Content Production',

@@ -1,15 +1,16 @@
 import { getPublicData } from '@/lib/data';
+import { buildPageMetadata } from '@/lib/seo';
 import PublicShell from '@/components/PublicShell';
 import WorkShowcase from '@/components/WorkShowcase';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Reels & Work — Case Studies & Portfolio',
   description:
     'View real results from our viral Reels campaigns, Google SEO ranking wins, responsive websites, and custom software builds.',
-  alternates: { canonical: '/work' },
-};
+  path: '/work',
+});
 
 export default async function WorkPage() {
   const { workItems, settings } = await getPublicData();
